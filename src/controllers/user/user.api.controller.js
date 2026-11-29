@@ -1,17 +1,17 @@
+import bcrypt from "bcrypt";
+import mongoose from "mongoose";
 import userRepository from "../../repositories/user.repository.js";
+import { HttpError } from "../../utils/HttpError.js";
 
-
-// _________________ CREATE
-
-const create = async (req,res)=>{
-    const user = await userRepository.create(req.body);
-    res.json({data:user});
+const checkId = (id) => {
+    if (!mongoose.isValidObjectId(id)) {
+        throw new HttpError(400, "El id no es válido");
+    }
 };
-
 
 // _________________ READ
 
-//-- lista de datos
+//-- lista de datos (solo admin, lo controla el router)
 
 const getAll = async (req,res)=>{
     const users= await userRepository.getAll();
@@ -21,57 +21,62 @@ const getAll = async (req,res)=>{
 //-- dato individual
 
 const getById = async (req,res)=>{
-    const isValid=mongoose.isValidObjectId(req.params.id);
-    if(isValid){
-        const user= await userRepository.getById(req.params.id);
-        res.json({data:user});
+    checkId(req.params.id);
+    const user= await userRepository.getById(req.params.id);
+    if(!user){
+        throw new HttpError(404, "El usuario no existe");
     }
-    res.json({Error:"No se pudo obtener el usuario"});
+    res.json({data:user});
 };
 
 
 // _________________ UPDATE
 
-//-- dato completo
-
-const update = async (req,res)=>{
-    const isValid=mongoose.isValidObjectId(req.params.id);
-    if(isValid){
-        const user= await userRepository.update(req.params.id);
-        res.json({data:user});
-    }
-    res.json({Error:"No se pudo actualizar el usuario"});
-};
-
-//-- dato individual
+//-- solo se puede cambiar lo permitido; el rol, solo el admin
 
 const modify = async (req,res)=>{
-    const isValid=mongoose.isValidObjectId(req.params.id);
-    if(isValid){
-        const user= await userRepository.modify(req.params.id);
-        res.json({data:user});
+    checkId(req.params.id);
+    const { userName, userEmail, userPassword, userRole } = req.body;
+    const data = { userName, userEmail };
+
+    if (userPassword !== undefined) {
+        if (typeof userPassword !== "string" || userPassword.length < 8) {
+            throw new HttpError(400, "La contraseña debe tener al menos 8 caracteres");
+        }
+        data.userPassword = await bcrypt.hash(userPassword, 10);
     }
-    res.json({Error:"No se pudo modificar el usuario"});
+
+    if (userRole !== undefined) {
+        if (req.user.role !== "admin") {
+            throw new HttpError(403, "Solo un admin puede cambiar el rol");
+        }
+        data.userRole = userRole;
+    }
+
+    const user= await userRepository.modify(req.params.id, data);
+    if(!user){
+        throw new HttpError(404, "El usuario no existe");
+    }
+    res.json({data:user});
 };
 
 
 // _________________ DELETE
 
 const remove = async (req, res) =>{
-    const isValid=mongoose.isValidObjectId(req.params.id);
-    if(isValid){
-        await userRepository.remove(req.params.id);
-        res.json({message: "Usuario eliminado"});
+    checkId(req.params.id);
+    const user = await userRepository.getById(req.params.id);
+    if(!user){
+        throw new HttpError(404, "El usuario no existe");
     }
-    res.json({Error:"No se pudo eliminar el usuario"});  
+    await userRepository.remove(req.params.id);
+    res.json({message: "Usuario eliminado"});
 };
 
 
 export default{
-    create,
     getAll,
     getById,
-    update,
     modify,
     remove
 }

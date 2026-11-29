@@ -63,7 +63,7 @@ const logout = (req, res) => {
 
 
 const me = async (req, res) => {
-  const user = await getUserById(req.user._id);
+  const user = await userRepository.getById(req.user._id);
   if (!user) {
     throw new HttpError(404, "El usuario ya no existe");
   }
