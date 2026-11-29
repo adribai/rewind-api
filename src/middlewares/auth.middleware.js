@@ -42,4 +42,15 @@ const isAdmin = (req, res, next) => {
   next();
 };
 
-export { isAuthenticated, isAdmin };
+// Deja pasar si el :id de la ruta es el del propio usuario, o si es admin
+const isSelfOrAdmin = (req, res, next) => {
+  if (!req.user) {
+    return next(new HttpError(401, "No hay token de autenticación"));
+  }
+  if (req.user.role === "admin" || req.user._id === req.params.id) {
+    return next();
+  }
+  next(new HttpError(403, "No tienes permiso"));
+};
+
+export { isAuthenticated, isAdmin, isSelfOrAdmin };
