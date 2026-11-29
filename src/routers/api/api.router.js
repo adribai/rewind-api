@@ -1,5 +1,5 @@
 import {Router} from "express";
-import authRouter from "./auth.routes.js";
+import authRouter from "./auth.router.js";
 import listitemRouter from "./listitem.router.js";
 import serieRouter from "./serie.router.js";
 import userRouter from "./user.router.js";

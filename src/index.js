@@ -1,10 +1,16 @@
 import { env } from "./config/env.js";
 import express from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
 import router from "./routers/router.js"
 import connectDB from "./config/db.js";
 
 const app = express();
-app.use(express.json()); //recibir peticiones en json
+
+app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
+app.use(express.json());
+app.use(cookieParser()); // rellena req.cookies
+
 
 app.use("/",router); // en la ruta /, usa router
 
