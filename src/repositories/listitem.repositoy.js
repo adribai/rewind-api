@@ -27,6 +27,21 @@ const getById = async(id)=>{
 };
 
 
+//-- la lista de un usuario, con los datos de cada serie
+
+const getByUser = async(userId)=>{
+    const listitems=await Listitem.find({ user: userId }).populate("serie");
+    return listitems;
+};
+
+//-- para comprobar que una serie no está ya en la lista
+
+const getByUserAndSerie = async(userId, serieId)=>{
+    const listitem=await Listitem.findOne({ user: userId, serie: serieId });
+    return listitem;
+};
+
+
 
 // _________________ UPDATE
 
@@ -77,7 +92,8 @@ export default {
     create,
     getAll,
     getById,
-    getById,
+    getByUser,
+    getByUserAndSerie,
     update,
     modify,
     remove
