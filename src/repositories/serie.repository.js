@@ -14,7 +14,7 @@ const create= async(data)=>{
 //-- lista de datos
 
 const getAll = async()=>{
-    const series=await Serie.find();
+    const series=await Serie.find({ available: true });
     return series;
 };
 
@@ -70,7 +70,7 @@ const modify= async(id,data)=>{
 
 
 const remove = async(id)=>{
-    const serie=await Serie.findByIdAndDelete(id);
+    await Serie.findByIdAndUpdate(id, { available: false });
 };
 
 export default {
