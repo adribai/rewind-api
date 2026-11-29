@@ -1,4 +1,6 @@
-import serieRepository from "../../repositories/serie.repository.js";
+import mongoose from "mongoose";
+import serieRepository from "../../repositories/serie.repository.js"
+
 
 // _________________ CREATE
 
@@ -19,10 +21,13 @@ const getAll = async (req,res)=>{
 
 //-- dato individual
 
-const getById= async(re,res)=>{
-    const serieId=parseInt(req.params.id);
-    const serie= await serieRepository.getById(serieId);
-    res.json({data:serie});
+const getById= async(req,res)=>{
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        const serie= await serieRepository.getById(req.params.id);
+        res.json({data:serie});
+    }
+    res.json({Error:"No se pudo obtener la serie"});  
 };
 
 
@@ -31,17 +36,23 @@ const getById= async(re,res)=>{
 //-- dato completo
 
 const update = async (req,res)=>{
-    const serieId= parseInt(req.params.id);
-    const serie= await serieRepository.update(serieId,req.body);
-    res.json({data:serie});
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        const serie= await serieRepository.update(req.params.id,req.body);
+        res.json({data:serie});
+    }
+    res.json({Error:"No se pudo actualizar la serie"}); 
 };
 
 //-- dato individual
 
 const modify = async (req,res)=>{
-    const serieId = parseInt(req.params.id);
-    const serie= await serieRepository.modify(serieId,req.body);
-    res.json({data:serie});
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        const serie= await serieRepository.modify(req.params.id,req.body);
+        res.json({data:serie});
+    }
+    res.json({Error:"No se pudo modificar la serie"});  
 };
 
 
@@ -49,9 +60,12 @@ const modify = async (req,res)=>{
 // _________________ DELETE
 
 const remove = async (req, res) =>{
-    const serieId= parseInt(req.params.id);
-    await serieRepository.remove(serieId);
-    res.json({message: "Serie eliminada"});
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        await serieRepository.remove(req.params.id);
+        res.json({message: "Serie eliminada"});
+    }
+    res.json({Error:"No se pudo eliminar la serie"});
 };
 
 

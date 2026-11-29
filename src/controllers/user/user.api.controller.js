@@ -21,9 +21,12 @@ const getAll = async (req,res)=>{
 //-- dato individual
 
 const getById = async (req,res)=>{
-    const userId = parseInt(req.params.id);
-    const user = await userRepository.getById(userId);
-    res.json({data:user});
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        const user= await userRepository.getById(req.params.id);
+        res.json({data:user});
+    }
+    res.json({Error:"No se pudo obtener el usuario"});
 };
 
 
@@ -32,26 +35,35 @@ const getById = async (req,res)=>{
 //-- dato completo
 
 const update = async (req,res)=>{
-    const userId= parseInt(req.params.id);
-    const user= await userRepository.update(userId,req.body);
-    res.json({data:user});
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        const user= await userRepository.update(req.params.id);
+        res.json({data:user});
+    }
+    res.json({Error:"No se pudo actualizar el usuario"});
 };
 
 //-- dato individual
 
 const modify = async (req,res)=>{
-    const userId= parseInt(req.params.id);
-    const user= await userRepository.modify(userId,req.body);
-    res.json({data:user});
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        const user= await userRepository.modify(req.params.id);
+        res.json({data:user});
+    }
+    res.json({Error:"No se pudo modificar el usuario"});
 };
 
 
 // _________________ DELETE
 
 const remove = async (req, res) =>{
-    const userId= parseInt(req.params.id);
-    await userRepository.remove(userId);
-    res.json({message: "Usuario eliminado"});
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        await userRepository.remove(req.params.id);
+        res.json({message: "Usuario eliminado"});
+    }
+    res.json({Error:"No se pudo eliminar el usuario"});  
 };
 
 
