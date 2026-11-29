@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import ListitemRepository from "../../repositories/listitem.repositoy.js";
 
 // _________________ CREATE
@@ -19,10 +20,14 @@ const getAll = async (req,res)=>{
 
 //-- dato individual
 
-const getById= async(re,res)=>{
-    const listitemId=parseInt(req.params.id);
-    const listitem= await ListitemRepository.getById(listitemId);
-    res.json({data:listitem});
+const getById= async(req,res)=>{
+
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        const listitem= await ListitemRepository.getById(req.params.id);
+        res.json({data:listitem});
+    }
+    res.json({Error:"No se pudo obtener la lista"});
 };
 
 
@@ -31,17 +36,23 @@ const getById= async(re,res)=>{
 //-- dato completo
 
 const update = async (req,res)=>{
-    const listitemId= parseInt(req.params.id);
-    const listitem= await ListitemRepository.update(listitemId,req.body);
-    res.json({data:listitem});
+     const isValid=mongoose.isValidObjectId(req.params.id);
+     if(isValid){
+        const listitem= await ListitemRepository.update(req.params.id);
+        res.json({data:listitem});
+    }
+    res.json({Error:"No se pudo actualizar la lista"});
 };
 
 //-- dato individual
 
 const modify = async (req,res)=>{
-    const listitemId = parseInt(req.params.id);
-    const listitem= await ListitemRepository.modify(listitemId,req.body);
-    res.json({data:listitem});
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        const listitem= await ListitemRepository.modify(req.params.id);
+        res.json({data:listitem});
+    }
+    res.json({Error:"No se pudo modificar la lista"});
 };
 
 
@@ -49,9 +60,12 @@ const modify = async (req,res)=>{
 // _________________ DELETE
 
 const remove = async (req, res) =>{
-    const listitemId= parseInt(req.params.id);
-    await ListitemRepository.remove(listitemId);
-    res.json({message: "Lista eliminada"});
+    const isValid=mongoose.isValidObjectId(req.params.id);
+    if(isValid){
+        await ListitemRepository.remove(req.params.id);
+        res.json({message: "Lista eliminada"});
+    }
+    res.json({Error:"No se pudo eliminar la lista"});  
 };
 
 
