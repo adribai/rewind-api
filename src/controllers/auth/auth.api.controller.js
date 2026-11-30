@@ -46,8 +46,8 @@ const login = async (req, res) => {
 
   const payload = {
     _id: user._id.toString(),
-    userRole: user.role,
-    userName: user.userName,
+    userRole: user.userRole,
+    userName: user.userName
   };
   const token = jwt.sign(payload, env.JWT_SECRET, { expiresIn: "24h" });
 

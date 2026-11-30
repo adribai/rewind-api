@@ -19,6 +19,6 @@ app.use(errorHandler); // siempre el último: convierte los errores en respuesta
 
 await connectDB();
 
-app.listen(3000, ()=>{
+app.listen(env.APP_PORT, ()=>{
     console.log(`app en marcha: http://localhost:${env.APP_PORT}/api`)
 });
