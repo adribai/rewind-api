@@ -1,0 +1,628 @@
+{
+	"info": {
+		"_postman_id": "fee7b745-5664-4561-9c2d-a213006a6ea2",
+		"name": "rewind-api",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "60444263",
+		"_collection_link": "https://adribai-2539838.postman.co/workspace/Adri%C3%A1n's-Workspace~ec41daf1-9daa-49cd-88a7-c8b0628e6f00/collection/60444263-fee7b745-5664-4561-9c2d-a213006a6ea2?action=share&source=collection_link&creator=60444263"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "registrar usuario",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"usuario1\",\n  \"email\": \"usuario1@email.com\",\n  \"password\": \"12345678\",\n  \"passwordRepeat\": \"12345678\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "iniciar sesion",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@rewind.dev\",\n  \"password\": \"supersecreta\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "cerrar sesion",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"usuario1@email.com\",\n  \"password\": \"12345678\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener usuario autenticado",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{usuario01token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"usuario1@email.com\",\n  \"password\": \"12345678\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"me"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Obtener todos usuarios",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admintoken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"usuario1@email.com\",\n  \"password\": \"12345678\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "obtener usuario id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"usuario1@email.com\",\n  \"password\": \"12345678\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/user/6b0c76b14dd55f0cb6b5e3c2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user",
+								"6b0c76b14dd55f0cb6b5e3c2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "modificar usuario",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userName\": \"nuevoNombre\",\n  \"userEmail\": \"nuevo@email.com\",\n  \"userPassword\": \"nuevaPassword123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/user/6b0c76b14dd55f0cb6b5e3c2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user",
+								"6b0c76b14dd55f0cb6b5e3c2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar usuario",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userName\": \"nuevoNombre\",\n  \"userEmail\": \"nuevo@email.com\",\n  \"userPassword\": \"nuevaPassword123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/user/6b0c76b14dd55f0cb6b5e3c2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"user",
+								"6b0c76b14dd55f0cb6b5e3c2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Serie",
+			"item": [
+				{
+					"name": "Obtener todas series",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"usuario1@email.com\",\n  \"password\": \"12345678\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/serie",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"serie"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener serie id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"usuario1@email.com\",\n  \"password\": \"12345678\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/serie/6b0c74d62aebb2b3e3d4d557",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"serie",
+								"6b0c74d62aebb2b3e3d4d557"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "crear serie",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admintoken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serieTitle\": \"Dark\",\n  \"serieGenre\": [\"drama\", \"terror\"],\n  \"serieSinopsis\": \"Una desaparición desencadena una serie de acontecimientos misteriosos.\",\n  \"serieYear\": 2017,\n  \"seasons\": [\n    {\n      \"seasonNumber\": 1,\n      \"seasonTitle\": \"Temporada 1\",\n      \"seasonNumEpisodes\": 10\n    },\n    {\n      \"seasonNumber\": 2,\n      \"seasonTitle\": \"Temporada 2\",\n      \"seasonNumEpisodes\": 8\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/serie",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"serie"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "actualizar serie",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admintoken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serieTitle\": \"Darjk\",\n  \"serieGenre\": [\"drama\", \"terror\"],\n  \"serieSinopsis\": \"Una desaparición desencadena una serie de acontecimientos misteriosos.\",\n  \"serieYear\": 2017,\n  \"seasons\": [\n    {\n      \"seasonNumber\": 1,\n      \"seasonTitle\": \"Temporada 1\",\n      \"seasonNumEpisodes\": 10\n    },\n    {\n      \"seasonNumber\": 2,\n      \"seasonTitle\": \"Temporada 2\",\n      \"seasonNumEpisodes\": 8\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/serie/6b0c74d62aebb2b3e3d4d557",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"serie",
+								"6b0c74d62aebb2b3e3d4d557"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "modificar seirie",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admintoken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serieTitle\": \"ty\",\n  \"serieGenre\": [\"drama\", \"terror\"],\n  \"serieSinopsis\": \"Una desaparición desencadena una serie de acontecimientos misteriosos.\",\n  \"serieYear\": 2017,\n  \"seasons\": [\n    {\n      \"seasonNumber\": 1,\n      \"seasonTitle\": \"Temporada 1\",\n      \"seasonNumEpisodes\": 10\n    },\n    {\n      \"seasonNumber\": 2,\n      \"seasonTitle\": \"Temporada 2\",\n      \"seasonNumEpisodes\": 8\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/serie/6b0c74d62aebb2b3e3d4d557",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"serie",
+								"6b0c74d62aebb2b3e3d4d557"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar serie",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{admintoken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serieTitle\": \"ty\",\n  \"serieGenre\": [\"drama\", \"terror\"],\n  \"serieSinopsis\": \"Una desaparición desencadena una serie de acontecimientos misteriosos.\",\n  \"serieYear\": 2017,\n  \"seasons\": [\n    {\n      \"seasonNumber\": 1,\n      \"seasonTitle\": \"Temporada 1\",\n      \"seasonNumEpisodes\": 10\n    },\n    {\n      \"seasonNumber\": 2,\n      \"seasonTitle\": \"Temporada 2\",\n      \"seasonNumEpisodes\": 8\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/serie/6b0c74d62aebb2b3e3d4d557",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"serie",
+								"6b0c74d62aebb2b3e3d4d557"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "List item",
+			"item": [
+				{
+					"name": "añadir serie",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{usuario01token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serie\": \"6b0c74d62aebb2b3e3d4d55b\",\n  \"listStatus\": \"pending\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/listitem",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"listitem"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener mi lista",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serie\": \"6b0c74d62aebb2b3e3d4d557\",\n  \"listStatus\": \"pending\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/listitem",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"listitem"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener elemento por id",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{usuario01token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"serieTitle\": \"ty\",\n  \"serieGenre\": [\"drama\", \"terror\"],\n  \"serieSinopsis\": \"Una desaparición desencadena una serie de acontecimientos misteriosos.\",\n  \"serieYear\": 2017,\n  \"seasons\": [\n    {\n      \"seasonNumber\": 1,\n      \"seasonTitle\": \"Temporada 1\",\n      \"seasonNumEpisodes\": 10\n    },\n    {\n      \"seasonNumber\": 2,\n      \"seasonTitle\": \"Temporada 2\",\n      \"seasonNumEpisodes\": 8\n    }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/listitem/6b0c74d62aebb2b3e3d4d55b",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"listitem",
+								"6b0c74d62aebb2b3e3d4d55b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Modificar visionado",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"listStatus\": \"watching\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/listitem/6b0c74d62aebb2b3e3d4d55b",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"listitem",
+								"6b0c74d62aebb2b3e3d4d55b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar serie de mi lista",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"listStatus\": \"watching\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/listitem/6b0c74d62aebb2b3e3d4d55b",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"listitem",
+								"6b0c74d62aebb2b3e3d4d55b"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "usuario01token",
+			"value": "",
+			"type": "default"
+		},
+		{
+			"key": "admintoken",
+			"value": "",
+			"type": "default"
+		}
+	]
+}
